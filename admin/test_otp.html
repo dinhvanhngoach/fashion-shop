@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Send OTP</title>
+</head>
+<body>
+    <h1>Test Gửi OTP</h1>
+    <input type="email" id="email" value="test@example.com" placeholder="Email">
+    <button onclick="testSendOTP()">Gửi OTP</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function testSendOTP() {
+            const email = document.getElementById('email').value;
+            const formData = new FormData();
+            formData.append('email', email);
+
+            try {
+                const response = await fetch('send_otp.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const text = await response.text();
+                document.getElementById('result').textContent = 'Response: ' + text;
+
+                try {
+                    const result = JSON.parse(text);
+                    alert(JSON.stringify(result, null, 2));
+                } catch(e) {
+                    alert('Lỗi parse JSON: ' + text);
+                }
+            } catch (error) {
+                document.getElementById('result').textContent = 'Error: ' + error.message;
+                alert('Lỗi: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>
